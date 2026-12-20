@@ -1,25 +1,23 @@
-# GazeType
+# gazetype
 
-**GazeType** is a macOS camera-assisted typing and coding companion that uses eye-gaze tracking with a safety lock to erase text 
-without accidental deletes, lets you type or customize coding symbols (`;`, `:`, `{}`, `()`, `[]`, `""`), and provides a Sci-Fi HUD 
-dashboard.
+tried making a macos thing where camera/gaze + pynput lets me do backspace/keys without touching the keyboard as much while coding. honestly it still feels experimental and a bit janky.
 
+## files in here
+- app.py (main loop)
+- vision_engine.py (camera/gaze stuff)
+- keystroke_controller.py (pynput key triggers)
+- dashboard.py / bridge.py / index.html (local UI/bridge experiments)
 
-# GazeType
+## how i run it
+pip3 install -r requirements.txt
+python3 app.py
 
-A hands-free typing tool I built using Python, webcam gaze/blink tracking, and a web dashboard. I'm still learning computer vision and web stuff, so some parts are simple and rough around the edges, but it works for testing and trying things out!
+on macos you have to allow accessibility + camera permissions or pynput/camera just complains.
 
-## Demo Link
-Live demo (if hosted): `http://127.0.0.1:5500`
+## bugs / stuff that breaks
+- false triggers happen if lighting changes or i move my head fast
+- dashboard/bridge part is rough and sometimes needs a restart
+- only tested on my own setup
 
-## What it does
-- Tracks gaze/eye movement and blinks using the camera
-- Shows a live vision dashboard (`index.html`) and connects with the Python app (`app.py`, `dashboard.py`, `vision_engine.py`, `keystroke_controller.py`)
-- Uses `config.json` and `mappings.json` for settings and key mappings
-
-## How to run it
-1. Clone or download this repo and open the folder:
-
- pip3 install -r requirements.txt
- python3 bridge.py
-   
+## ai note
+used AI for help debugging, blueprint of project 
